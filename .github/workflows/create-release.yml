@@ -1,14 +1,10 @@
 name: Create release
 
-# Runs when a release PR is merged into main. Reads the version the platform
-# pipeline stamped into the plugin manifests, tags the merge vX.Y.Z, and attaches
-# three ZIPs to the GitHub release: the plugin packages, the Microsoft 365 app
-# package zipped from packages/m365/appPackage/ so that its manifest.json sits at
-# the ZIP root (Microsoft rejects a nested package), and the ChatGPT web plugin
-# zipped from packages/codex/ the same way (ChatGPT web only installs a ZIP). The
-# M365 and ChatGPT ZIPs are attached both versioned and under a fixed name, so
-# /releases/latest/download/ always resolves.
-# Skips if the tag already exists.
+# Runs when a pull request is merged into main and creates a GitHub release for
+# each plugin whose version is new. The release logic is in
+# .github/release/create-release.sh, which macrobond-suite publishes with the
+# plugins, so this file stays the same when a plugin is added or the release
+# changes. Before the first publish that brings the script, a merge releases nothing.
 
 on:
   pull_request:
@@ -18,119 +14,32 @@ on:
 permissions:
   contents: write
 
-env:
-  # Hyphens, not spaces: GitHub rewrites every space in an asset filename to a dot.
-  # The spaced-out name is the asset's display label instead.
-  M365_ZIP: Macrobond-AI-Data-Feed-M365-Copilot-Agent
-  M365_LABEL: Macrobond AI Data Feed - M365 Copilot Agent
-  CHATGPT_ZIP: Macrobond-AI-Data-Feed-ChatGPT-Web
-  CHATGPT_LABEL: Macrobond AI Data Feed - ChatGPT Web
+concurrency:
+  group: create-release
+  cancel-in-progress: false
 
 jobs:
   release:
-    name: Create GitHub release and ZIP
+    name: Create GitHub releases
     runs-on: ubuntu-24.04
     if: github.event.pull_request.merged == true
 
     steps:
-      - name: Checkout
+      - name: Checkout the merge commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
 
-      - name: Read version from plugin manifest
-        id: version
-        run: |
-          set -euo pipefail
-          version=$(jq -r '.version' packages/claude/.claude-plugin/plugin.json)
-          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::Could not parse semver from plugin.json: '$version'"
-            exit 1
-          fi
-          {
-            echo "version=$version"
-            echo "tag=v${version}"
-            echo "zip=macrobond-plugin-${version}.zip"
-          } >> "$GITHUB_OUTPUT"
-
-      - name: Check tag does not already exist
-        id: check
+      - name: Create releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ steps.version.outputs.tag }}
-        run: |
-          set -euo pipefail
-          if gh release view "$TAG" &>/dev/null; then
-            echo "Release $TAG already exists — skipping."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Create ZIP
-        if: steps.check.outputs.skip == 'false'
-        run: |
-          set -euo pipefail
-          zip -r "${{ steps.version.outputs.zip }}" \
-            .agents/ \
-            .claude-plugin/ \
-            .cursor-plugin/ \
-            .github/plugin/ \
-            packages/ \
-            CHANGELOG.md \
-            LICENCE \
-            README.md
-          echo "Created ${{ steps.version.outputs.zip }} ✓"
-
-      - name: Create M365 app package ZIP
-        if: steps.check.outputs.skip == 'false'
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          set -euo pipefail
-          if [ ! -f packages/m365/appPackage/manifest.json ]; then
-            echo "::error::packages/m365/appPackage/ is missing or incomplete."
-            exit 1
-          fi
-          # Every artefact in a release carries the same version, or a customer
-          # downloads "V1.2.3" and Teams shows them something else.
-          app_version=$(jq -r '.version' packages/m365/appPackage/manifest.json | tr -d '\r')
-          if [ "$app_version" != "$VERSION" ]; then
-            echo "::error::version mismatch — the release is $VERSION but the app" \
-                 "package manifest says $app_version."
-            exit 1
-          fi
-          ( cd packages/m365/appPackage && zip -qr "$GITHUB_WORKSPACE/${M365_ZIP}-V${VERSION}.zip" . )
-          cp "${M365_ZIP}-V${VERSION}.zip" "${M365_ZIP}.zip"
-          echo "Created ${M365_ZIP}-V${VERSION}.zip ✓"
-
-      - name: Create ChatGPT web plugin ZIP
-        if: steps.check.outputs.skip == 'false'
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          set -euo pipefail
-          ( cd packages/codex && zip -qr "$GITHUB_WORKSPACE/${CHATGPT_ZIP}-V${VERSION}.zip" . )
-          cp "${CHATGPT_ZIP}-V${VERSION}.zip" "${CHATGPT_ZIP}.zip"
-          echo "Created ${CHATGPT_ZIP}-V${VERSION}.zip ✓"
-
-      - name: Create GitHub release
-        if: steps.check.outputs.skip == 'false'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VERSION: ${{ steps.version.outputs.version }}
           REPOSITORY: ${{ github.repository }}
+          COMMIT: ${{ github.event.pull_request.merge_commit_sha }}
         run: |
           set -euo pipefail
-          # file#label — the label is what the release page shows for each asset.
-          gh release create "${{ steps.version.outputs.tag }}" \
-            "${{ steps.version.outputs.zip }}" \
-            "${M365_ZIP}-V${VERSION}.zip#${M365_LABEL} V${VERSION}" \
-            "${M365_ZIP}.zip#${M365_LABEL} (latest)" \
-            "${CHATGPT_ZIP}-V${VERSION}.zip#${CHATGPT_LABEL} V${VERSION}" \
-            "${CHATGPT_ZIP}.zip#${CHATGPT_LABEL} (latest)" \
-            --title "${{ steps.version.outputs.tag }}" \
-            --notes "**AI code assistants** — see [README](https://github.com/${REPOSITORY}#readme).
-
-          **Microsoft 365 Copilot** — download \`${M365_ZIP}-V${VERSION}.zip\` and upload it as a custom app. See [packages/m365/README.md](https://github.com/${REPOSITORY}/blob/main/packages/m365/README.md).
-
-          **ChatGPT web** — download \`${CHATGPT_ZIP}-V${VERSION}.zip\` and upload it as a plugin. See [packages/codex/README.md](https://github.com/${REPOSITORY}/blob/main/packages/codex/README.md)."
-          echo "Release ${{ steps.version.outputs.tag }} created ✓"
+          script=.github/release/create-release.sh
+          if [ ! -f "$script" ]; then
+            echo "$script is not published yet; nothing to release."
+            exit 0
+          fi
+          bash "$script"
