@@ -18,7 +18,7 @@ install them.
 ### 1. Download the app package
 
 Download the
-[latest Macrobond AI Data Feed app package](https://github.com/macrobond-platform/macrobond-plugins-staging/releases/latest/download/Macrobond-AI-Data-Feed-M365-Copilot-Agent.zip).
+[Macrobond AI Data Feed 1.1.5 app package](https://github.com/macrobond-platform/macrobond-plugins-staging/releases/download/macrobond-ai-datafeed-v1.1.5/Macrobond-AI-Data-Feed-M365-Copilot-Agent-V1.1.5.zip).
 Do not unzip it; Microsoft expects the ZIP as downloaded.
 
 To install a specific version or roll back, choose a versioned package from the

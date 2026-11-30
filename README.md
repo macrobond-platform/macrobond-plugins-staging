@@ -55,7 +55,11 @@ license, a Macrobond account, and a supported client. When prompted, sign in wit
 ## Releasing a plugin
 
 Each plugin has its own version and is released on its own. Changes go under
-`## Unreleased` in the plugin's `CHANGELOG.md`. To release a plugin, run
+`## Unreleased` in the plugin's `CHANGELOG.md`. The changelog ships with the
+plugin and becomes its release notes, so write each entry as what changes for
+users, and leave out repository, build and protocol changes.
+
+To release a plugin, run
 `pnpm release <plugin> <version>`, for example `pnpm release macrobond-assist 1.1.0`.
 It turns that section into the version's and sets the version in each of the
 plugin's manifests. Merge the change to `main`.

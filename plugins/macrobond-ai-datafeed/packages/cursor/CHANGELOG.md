@@ -3,15 +3,10 @@
 ## 1.1.5 - 2026-11-30
 
 - Renamed the plugin Macrobond AI Data Feed, to tell it apart from Macrobond
-  Assist. Its identifier stays `macrobond`, so installed plugins keep updating.
-- Renamed the MCP server `macrobond-ai-datafeed-mcp-staging`, from `macrobond-mcp`, to
-  match Macrobond Assist's `macrobond-assist-mcp-staging`. Clients may ask you to sign
-  in again.
-- The Microsoft 365 Copilot agent now follows the same Macrobond skill as the
-  Claude plugin, in place of its own instructions.
-- Moved the packages from `packages/` to `plugins/macrobond-ai-datafeed/packages/` in the
-  marketplace repository, to make room for the Macrobond Assist plugin. Installed
-  plugins keep working; links to the old `packages/` paths do not.
+  Assist. Installed plugins keep updating.
+- The MCP server is now called `macrobond-ai-datafeed-mcp-staging`. Your client may ask
+  you to sign in again.
+- The Microsoft 365 Copilot agent now works the same way as the other clients.
 
 ## 1.1.4 - 2026-10-23
 
