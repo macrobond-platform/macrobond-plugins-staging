@@ -1,18 +1,22 @@
 {
-  "name": "macrobond-plugins",
+  "name": "macrobond-plugins-staging",
   "owner": {
     "name": "Macrobond Financial AB",
     "email": "support@macrobond.com"
   },
   "metadata": {
-    "description": "Macrobond plugins for Cursor.",
-    "version": "1.2.10"
+    "description": "Macrobond plugins for Cursor."
   },
   "plugins": [
     {
       "name": "macrobond",
-      "source": "./packages/cursor",
+      "source": "./plugins/macrobond-ai-datafeed/packages/cursor",
       "description": "Search and retrieve economic time series data from Macrobond."
+    },
+    {
+      "name": "macrobond-assist",
+      "source": "./plugins/macrobond-assist/packages/cursor",
+      "description": "Spend your time on the analysis, not on finding the data"
     }
   ]
 }
