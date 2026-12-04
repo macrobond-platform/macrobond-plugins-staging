@@ -10,6 +10,7 @@
         "macrobond_web_api.search_retrieval_mcp",
         "macrobond_web_api.read_mb",
         "macrobond_web_api.search_mb",
+        "macrobond_web_api.read_usage",
         "offline_access"
       ]
     }

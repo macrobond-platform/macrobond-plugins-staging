@@ -22,13 +22,26 @@
         "full": "Macrobond Assist connects Microsoft 365 Copilot to 290M+ licensed macroeconomic time series, enabling trusted data discovery, retrieval and analysis directly from AI workflows.\n\nDescribe what you want to investigate in plain language. Macrobond Assist finds the relevant data, shows you where it comes from, and charts it so you can check it is the right data before you use it.\n\nPrivate by design.\nGrounded in trusted macro intelligence.\nReady for institutional AI deployments."
     },
     "accentColor": "#0700FF",
-    "copilotAgents": {
-        "declarativeAgents": [
-            {
-                "id": "declarativeAgent",
-                "file": "declarativeAgent.json"
+    "agentConnectors": [
+        {
+            "id": "macrobond-assist-mcp-staging",
+            "displayName": "Macrobond Assist-staging",
+            "description": "Use Macrobond Assist connector when the user needs to search, identify, retrieve, compare, chart, or tabulate macroeconomic and financial time series, metadata, release history, or economic indicators.",
+            "toolSource": {
+                "remoteMcpServer": {
+                    "mcpServerUrl": "https://staging.suite.macrobond.com/assist/mcp",
+                    "authorization": {
+                        "type": "OAuthPluginVault",
+                        "referenceId": "YmVhOWNiM2EtYWU1OS00ZWE1LWEwZGUtYjMzNzFmZTQxZGQ0IyMyYWYyYjIzYi01MTYyLTRmOTctOTAzNi05MDBiNWViMGI4ZDg="
+                    }
+                }
             }
-        ]
-    },
+        }
+    ],
+    "agentSkills": [
+        {
+            "folder": "skills/macrobond-assist"
+        }
+    ],
     "supportsChannelFeatures": "tier1"
 }
