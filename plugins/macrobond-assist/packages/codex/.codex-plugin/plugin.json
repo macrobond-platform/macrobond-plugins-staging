@@ -22,7 +22,7 @@
     "termsOfServiceURL": "https://help.macrobond.com/legal/agreements/master-subscription-license-agreement/",
     "brandColor": "#0700FF",
     "composerIcon": "./assets/icon.png",
-    "logo": "./assets/logo.png",
+    "logo": "./assets/icon.png",
     "defaultPrompt": [
       "Give me a chart of Sweden GDP.",
       "Compare US and euro area core inflation over the last ten years.",

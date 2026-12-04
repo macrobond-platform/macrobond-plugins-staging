@@ -1,6 +1,6 @@
 # Macrobond Assist for Microsoft 365 Copilot
 
-Search and retrieve economic time series data with Macrobond Assist. Use the agent in
+Search and retrieve economic time series data with Macrobond Assist. Use it in
 Microsoft 365 Copilot to compare indicators and create charts and tables without
 leaving the conversation.
 
@@ -26,20 +26,28 @@ To install a specific version or roll back, choose a versioned package from the
 
 ### 2. Upload it to Microsoft 365
 
-For tenant-wide availability, open the Teams admin center and go to
-**Teams apps → Manage apps → Actions → Upload new app**. Select the downloaded ZIP
-and approve it. Microsoft documents the complete process in
-[Upload a custom app](https://learn.microsoft.com/microsoftteams/upload-custom-apps).
+For your organization, open the Microsoft 365 admin center and go to
+**Agents → Tools**. Upload the downloaded ZIP and choose who can use the plugin.
+Leave it for users to add themselves rather than installing it for them: Copilot
+asks a user to connect their Macrobond account when they add the plugin, and
+skips that step when an administrator installs it. Microsoft documents the
+complete process in
+[Manage plugins, skills, and MCP servers](https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers).
 
 To install it only for yourself, open Microsoft 365 Copilot or Teams and go to
 **Apps → Manage your apps → Upload an app → Upload a custom app**. This option is
 available only when your administrator permits custom-app uploads.
 
-### 3. Connect your Macrobond account
+### 3. Add it and connect your Macrobond account
 
-Open Copilot, select **Macrobond Assist** from the agent list, and ask it a question.
-Copilot prompts you to sign in to Macrobond the first time it needs data and
-remembers the connection afterwards.
+In Microsoft 365 Copilot, open **Plugins**, find Macrobond Assist and select
+**Add**. Copilot asks you to connect; continue and sign in with your Macrobond
+account. If an administrator installed the plugin for you, open it from
+**Plugins** and select **Connect** instead.
+
+Then ask a question about economic or financial data. Copilot uses Macrobond
+Assist when the question calls for it; to pick it yourself, type `/` in the
+message box and choose it from the list.
 
 ## Try it
 
@@ -51,6 +59,18 @@ remembers the connection afterwards.
 ## How it works
 
 ![Macrobond Assist MCP in Microsoft 365 Copilot](../../../macrobond-ai-datafeed/docs/m365/architecture.svg)
+
+## Data and privacy
+
+The app package holds a skill, which is a set of instructions for Copilot, and the
+address of the Macrobond Assist MCP service. It contains no code. It stores nothing
+itself and sends data to no service other than Macrobond.
+
+When Copilot uses the plugin, it sends your search terms and the series you ask for to
+Macrobond at `https://staging.suite.macrobond.com/assist/mcp`, under the Macrobond account you
+signed in with. Macrobond returns the series data and metadata to Copilot.
+
+See the [Macrobond privacy policy](https://www.macrobond.com/privacy-policy).
 
 ## Changelog
 

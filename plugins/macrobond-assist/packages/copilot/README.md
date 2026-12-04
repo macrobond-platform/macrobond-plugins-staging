@@ -32,6 +32,18 @@ use your Macrobond account.
 - *"Compare US and euro area core inflation over the last ten years."*
 - *"Show me a table of German unemployment, monthly, since 2020."*
 
+## Data and privacy
+
+This package holds a skill, which is a set of instructions for Copilot, and the address
+of the Macrobond Assist MCP service. It runs no code on your computer. It stores nothing
+itself and sends data to no service other than Macrobond.
+
+When Copilot uses the plugin, it sends your search terms and the series you ask for to
+Macrobond at `https://staging.suite.macrobond.com/assist/mcp`, under the Macrobond account you
+signed in with. Macrobond returns the series data and metadata to Copilot.
+
+See the [Macrobond privacy policy](https://www.macrobond.com/privacy-policy).
+
 ## Changelog
 
 See [`CHANGELOG.md`](CHANGELOG.md).

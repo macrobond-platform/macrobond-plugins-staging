@@ -46,6 +46,7 @@ add it, and sign in with your Macrobond account when prompted.
    - `macrobond_web_api.search_retrieval_mcp`
    - `macrobond_web_api.read_mb`
    - `macrobond_web_api.search_mb`
+   - `macrobond_web_api.read_usage`
    - `offline_access`
 
    ![MCP server settings](../../../macrobond-ai-datafeed/docs/chatgpt/connector-02-server-settings.png)
@@ -162,6 +163,19 @@ To remove it, open the marketplace's settings and select
 ## How it works
 
 ![Macrobond Assist MCP in ChatGPT](../../../macrobond-ai-datafeed/docs/chatgpt/architecture.svg)
+
+## Data and privacy
+
+This plugin holds a skill, which is a set of instructions for ChatGPT and Codex, and the
+address of the Macrobond Assist MCP service. It runs no code on your computer. It stores
+nothing itself and sends data to no service other than Macrobond.
+
+When ChatGPT or Codex uses Macrobond Assist, it sends your search terms and the series
+you ask for to Macrobond at `https://staging.suite.macrobond.com/assist/mcp`, under the Macrobond
+account you signed in with. Macrobond returns the series data and metadata to ChatGPT or
+Codex.
+
+See the [Macrobond privacy policy](https://www.macrobond.com/privacy-policy).
 
 ## Changelog
 

@@ -80,6 +80,18 @@ Macrobond account.
 
 ![Macrobond Assist MCP in Claude](../../../macrobond-ai-datafeed/docs/claude/architecture.svg)
 
+## Data and privacy
+
+This plugin holds a skill, which is a set of instructions for Claude, and the address
+of the Macrobond Assist MCP service. It runs no code on your computer. It stores nothing
+itself and sends data to no service other than Macrobond.
+
+When Claude uses the plugin, it sends your search terms and the series you ask for to
+Macrobond at `https://staging.suite.macrobond.com/assist/mcp`, under the Macrobond account you
+signed in with. Macrobond returns the series data and metadata to Claude.
+
+See the [Macrobond privacy policy](https://www.macrobond.com/privacy-policy).
+
 ## Changelog
 
 See [`CHANGELOG.md`](CHANGELOG.md).
