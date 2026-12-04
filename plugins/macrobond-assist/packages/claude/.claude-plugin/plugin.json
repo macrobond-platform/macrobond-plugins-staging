@@ -10,7 +10,10 @@
     "url": "https://www.macrobond.com"
   },
   "homepage": "https://help.macrobond.com/tutorials-training/mb-assist-user-guides/assist-user-guide/",
+  "documentationUrl": "https://help.macrobond.com/tutorials-training/mb-assist-user-guides/assist-user-guide/",
+  "supportUrl": "https://help.macrobond.com/support/",
   "privacyPolicyUrl": "https://www.macrobond.com/privacy-policy",
+  "termsOfServiceUrl": "https://help.macrobond.com/legal/agreements/master-subscription-license-agreement/",
   "repository": "https://github.com/macrobond-platform/macrobond-plugins-staging",
   "license": "LicenseRef-Macrobond-Proprietary",
   "keywords": [
