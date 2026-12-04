@@ -76,11 +76,22 @@ for directory in plugins/*/; do
     } >> "$notes"
   fi
 
-  gh release create "$tag" "$@" \
+  # GitHub keeps the tag of an immutable release for good, even once the release is
+  # deleted. A version whose tag is taken that way gets no release in this repository;
+  # the other plugins still do.
+  if ! output=$(gh release create "$tag" "$@" \
     --repo "$REPOSITORY" \
     --target "$COMMIT" \
     --title "${title} ${version}" \
-    --notes-file "$notes"
+    --notes-file "$notes" 2>&1); then
+    if grep -q "used by an immutable release" <<< "$output"; then
+      echo "::warning::GitHub does not allow the tag $tag again: an immutable release used it. $plugin $version has no release in $REPOSITORY."
+      continue
+    fi
+    echo "$output"
+    exit 1
+  fi
+  echo "$output"
   echo "Released $title $version as $tag ✓"
   released=$((released + 1))
 done
