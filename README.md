@@ -3,25 +3,29 @@
 Bring trusted economic and financial time-series data from Macrobond into your AI
 assistant or coding environment.
 
-This repository holds two plugins. Each connects supported clients to a hosted
-Macrobond MCP service and includes a skill that teaches the assistant how to
-search for series, explain selections, and retrieve data safely.
+This repository holds three plugins. Macrobond AI Data Feed and Macrobond Assist
+connect supported clients to a hosted Macrobond MCP service and include a skill that
+teaches the assistant how to search for series, explain selections, and retrieve data
+safely. Macrobond Data Feed holds only a skill: it helps the assistant write Python code
+that gets Macrobond data with the public
+[`macrobond-data-api`](https://pypi.org/project/macrobond-data-api/) package.
 
 | Plugin | Install name | MCP service |
 | --- | --- | --- |
 | **Macrobond AI Data Feed** | `macrobond` | `https://staging.platform.macrobond.com/mcp` |
 | **Macrobond Assist** | `macrobond-assist` | `https://staging.suite.macrobond.com/assist/mcp` |
+| **Macrobond Data Feed** | `macrobond-datafeed` | None |
 
 ## Choose your client
 
-| Client | Macrobond AI Data Feed | Macrobond Assist |
-| --- | --- | --- |
-| VS Code | [`plugins/macrobond-ai-datafeed/packages/agent-plugin`](plugins/macrobond-ai-datafeed/packages/agent-plugin) | [`plugins/macrobond-assist/packages/agent-plugin`](plugins/macrobond-assist/packages/agent-plugin) |
-| Cursor | [`plugins/macrobond-ai-datafeed/packages/cursor`](plugins/macrobond-ai-datafeed/packages/cursor) | [`plugins/macrobond-assist/packages/cursor`](plugins/macrobond-assist/packages/cursor) |
-| GitHub Copilot CLI | [`plugins/macrobond-ai-datafeed/packages/copilot`](plugins/macrobond-ai-datafeed/packages/copilot) | [`plugins/macrobond-assist/packages/copilot`](plugins/macrobond-assist/packages/copilot) |
-| Claude Code, Claude chat, and Cowork | [`plugins/macrobond-ai-datafeed/packages/claude`](plugins/macrobond-ai-datafeed/packages/claude) | [`plugins/macrobond-assist/packages/claude`](plugins/macrobond-assist/packages/claude) |
-| ChatGPT and Codex | [`plugins/macrobond-ai-datafeed/packages/codex`](plugins/macrobond-ai-datafeed/packages/codex) | [`plugins/macrobond-assist/packages/codex`](plugins/macrobond-assist/packages/codex) |
-| Microsoft 365 Copilot | [`plugins/macrobond-ai-datafeed/packages/m365`](plugins/macrobond-ai-datafeed/packages/m365) | [`plugins/macrobond-assist/packages/m365`](plugins/macrobond-assist/packages/m365) |
+| Client | Macrobond AI Data Feed | Macrobond Assist | Macrobond Data Feed |
+| --- | --- | --- | --- |
+| VS Code | [`plugins/macrobond-ai-datafeed/packages/agent-plugin`](plugins/macrobond-ai-datafeed/packages/agent-plugin) | [`plugins/macrobond-assist/packages/agent-plugin`](plugins/macrobond-assist/packages/agent-plugin) | [`plugins/macrobond-datafeed/packages/agent-plugin`](plugins/macrobond-datafeed/packages/agent-plugin) |
+| Cursor | [`plugins/macrobond-ai-datafeed/packages/cursor`](plugins/macrobond-ai-datafeed/packages/cursor) | [`plugins/macrobond-assist/packages/cursor`](plugins/macrobond-assist/packages/cursor) | [`plugins/macrobond-datafeed/packages/cursor`](plugins/macrobond-datafeed/packages/cursor) |
+| GitHub Copilot CLI | [`plugins/macrobond-ai-datafeed/packages/copilot`](plugins/macrobond-ai-datafeed/packages/copilot) | [`plugins/macrobond-assist/packages/copilot`](plugins/macrobond-assist/packages/copilot) | [`plugins/macrobond-datafeed/packages/copilot`](plugins/macrobond-datafeed/packages/copilot) |
+| Claude Code, Claude chat, and Cowork | [`plugins/macrobond-ai-datafeed/packages/claude`](plugins/macrobond-ai-datafeed/packages/claude) | [`plugins/macrobond-assist/packages/claude`](plugins/macrobond-assist/packages/claude) | [`plugins/macrobond-datafeed/packages/claude`](plugins/macrobond-datafeed/packages/claude) |
+| ChatGPT and Codex | [`plugins/macrobond-ai-datafeed/packages/codex`](plugins/macrobond-ai-datafeed/packages/codex) | [`plugins/macrobond-assist/packages/codex`](plugins/macrobond-assist/packages/codex) | [`plugins/macrobond-datafeed/packages/codex`](plugins/macrobond-datafeed/packages/codex) |
+| Microsoft 365 Copilot | [`plugins/macrobond-ai-datafeed/packages/m365`](plugins/macrobond-ai-datafeed/packages/m365) | [`plugins/macrobond-assist/packages/m365`](plugins/macrobond-assist/packages/m365) | |
 
 ## What you can do
 
@@ -41,6 +45,8 @@ For example:
 
 You need an active Macrobond AI Data Feed subscription or Macrobond Assist
 license, a Macrobond account, and a supported client. When prompted, sign in with your Macrobond account.
+Macrobond Data Feed needs Python 3.10 or later and a Macrobond Data Feed account
+with API credentials.
 
 ## Repository contents
 
@@ -48,7 +54,8 @@ license, a Macrobond account, and a supported client. When prompted, sign in wit
   supported client in `packages/`, the plugin's `CHANGELOG.md`, and any screenshots
   and diagrams of its own in `docs/`.
 - `.agents/`, `.claude-plugin/`, `.cursor-plugin/`, and `.github/plugin/` contain the
-  marketplace definitions used by their respective clients. Each lists both plugins.
+  marketplace definitions used by their respective clients. Each lists every plugin
+  its client supports.
 - `.github/release/` contains the script that creates the GitHub releases.
 - [`LICENCE`](LICENCE) contains the package licence.
 
