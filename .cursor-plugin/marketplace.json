@@ -17,6 +17,11 @@
       "name": "macrobond-assist",
       "source": "./plugins/macrobond-assist/packages/cursor",
       "description": "Spend your time on the analysis, not on finding the data"
+    },
+    {
+      "name": "macrobond-datafeed",
+      "source": "./plugins/macrobond-datafeed/packages/cursor",
+      "description": "Writes and runs Python code that gets Macrobond data with the public macrobond-data-api package."
     }
   ]
 }

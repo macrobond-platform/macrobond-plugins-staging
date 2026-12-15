@@ -15,6 +15,10 @@
     {
       "name": "macrobond-assist",
       "source": "./plugins/macrobond-assist/packages/copilot"
+    },
+    {
+      "name": "macrobond-datafeed",
+      "source": "./plugins/macrobond-datafeed/packages/copilot"
     }
   ]
 }
