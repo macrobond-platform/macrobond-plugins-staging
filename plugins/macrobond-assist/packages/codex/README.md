@@ -47,6 +47,7 @@ add it, and sign in with your Macrobond account when prompted.
    - `macrobond_web_api.read_mb`
    - `macrobond_web_api.search_mb`
    - `macrobond_web_api.read_usage`
+   - `macrobond_net_api.internal`
    - `offline_access`
 
    ![MCP server settings](../../../macrobond-ai-datafeed/docs/chatgpt/connector-02-server-settings.png)
@@ -115,7 +116,7 @@ Macrobond Assist.
 2. Enter **Macrobond Assist** as the name and `https://staging.suite.macrobond.com/assist/mcp` as
    the server URL. Keep **Authentication** set to **OAuth**. Under
    **Advanced authentication settings**, keep the discovered settings:
-   **Client Identifier Metadata Document (CIMD)** and all four scopes selected.
+   **Client Identifier Metadata Document (CIMD)** and all six scopes selected.
 3. Select **I understand and want to continue**, then **Create**. Sign in with
    your Macrobond account in the window that opens.
 4. Open the new plugin and select **Review app**. Check the tools and
