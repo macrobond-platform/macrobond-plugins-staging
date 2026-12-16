@@ -11,7 +11,8 @@
           "macrobond_web_api.search_retrieval_mcp",
           "macrobond_web_api.read_mb",
           "macrobond_web_api.search_mb",
-          "macrobond_web_api.read_usage"
+          "macrobond_web_api.read_usage",
+          "macrobond_net_api.internal"
         ]
       }
     }

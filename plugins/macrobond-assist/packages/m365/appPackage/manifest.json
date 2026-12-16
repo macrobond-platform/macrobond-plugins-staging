@@ -1,7 +1,7 @@
 {
     "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
     "manifestVersion": "1.29",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "id": "8b32f8f9-4715-4762-a106-2ee977a26992",
     "developer": {
         "name": "Macrobond Financial AB",

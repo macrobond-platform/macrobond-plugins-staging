@@ -27,6 +27,10 @@ The facts about the tools and the data - filters and codes, return fields, confi
 
 Searching and choosing series each have a file in this skill's folder. Read both before your first search: `searching.md` says how to search, and `choosing-series.md` says which searches each kind of request needs and which series to recommend.
 
+## Macrobond documents
+
+A Macrobond document is a .mbnd file that opens in Macrobond Analysis. When the user wants to create, find, read or change a document, this is what they mean. The tools that handle them are `list_macrobond_documents`, `search_macrobond_documents`, `read_macrobond_document`, `get_macrobond_document_schema`, `render_macrobond_document` and `save_macrobond_document`. `documents.md` in this skill's folder has more.
+
 ## Workflow
 
 Follow these steps in order for every data request.
