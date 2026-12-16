@@ -15,6 +15,10 @@ How to handle a request that uses the Macrobond Assist MCP server, which searche
 
 Parts of it depend on whether your host shows widgets. **With widgets** means `render_series_picker`, `render_chart` and `render_table` are in your tool list; **without widgets** means they are not. Where the guidance gives both, follow the one that matches your tool list.
 
+## When Macrobond Assist is not connected
+
+If the host says the Macrobond Assist connection is not available, or a Macrobond Assist tool fails because the user is not signed in, tell the user to connect Macrobond Assist in their AI tool's settings and sign in with their Macrobond account, then ask their question again.
+
 ## The reference
 
 The facts about the tools and the data - filters and codes, return fields, confirmation rules, data quirks, house style - are in the server's reference. When `get_macrobond_reference` is in your tool list, call it with topic `search` before you search, `data` before you recommend series, `retrieval` for vintages or revisions, and `style` before building your own chart or table.
