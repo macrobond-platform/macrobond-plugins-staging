@@ -9,7 +9,7 @@ needs, which the Agent Plugins 1.0 format has no field for.
 
 ## Requirements
 
-- An active Macrobond AI Data Feed subscription or Macrobond Assist license, and a Macrobond account
+- A Macrobond account and an active Macrobond AI Data Feed subscription
 - GitHub Copilot CLI
 
 ## Install

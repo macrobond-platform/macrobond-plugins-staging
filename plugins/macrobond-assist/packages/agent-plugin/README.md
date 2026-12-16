@@ -8,7 +8,7 @@ Assist MCP service.
 
 ## Requirements
 
-- An active Macrobond AI Data Feed subscription or Macrobond Assist license, and a Macrobond account
+- A Macrobond account and an active Macrobond Assist license
 - A compatible Agent Plugins client
 
 ## Install
