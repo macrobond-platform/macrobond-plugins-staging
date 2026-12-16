@@ -15,8 +15,9 @@ Macrobond AI Data Feed MCP service.
 
 ### VS Code
 
-Run **Chat: Install Plugin From Source** and select this directory. For a local
-checkout, you can also add its absolute path to `chat.pluginLocations`.
+Turn on the `chat.plugins.enabled` setting. Then run **Chat: Install Plugin from Source**
+and select this directory. For a local checkout, you can also add its absolute path to
+`chat.pluginLocations`.
 
 ### Cursor
 
