@@ -10,7 +10,7 @@ code runs on your machine and signs in with your own Macrobond API account.
 ## Requirements
 
 - Python 3.10 or later
-- A Macrobond Data Feed account with API credentials
+- A Macrobond account with API credentials and an active Macrobond Data Feed license
 
 ## Install
 

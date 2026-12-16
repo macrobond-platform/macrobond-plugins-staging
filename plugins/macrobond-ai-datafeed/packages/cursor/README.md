@@ -7,7 +7,7 @@ Macrobond AI Data Feed MCP service.
 
 ## Requirements
 
-- An active Macrobond AI Data Feed subscription or Macrobond Assist license, and a Macrobond account
+- A Macrobond account and an active Macrobond AI Data Feed subscription
 - Cursor 2.5 or later
 
 ## Install
