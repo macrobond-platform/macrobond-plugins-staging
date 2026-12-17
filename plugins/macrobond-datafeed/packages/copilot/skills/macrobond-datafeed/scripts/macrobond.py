@@ -280,6 +280,12 @@ def main(argv=None):
         fail(str(e))
     if result is not None:
         print(json.dumps(result, default=str))
+    if environment_credentials():
+        # WebClient() with no arguments reads only the keyring, so code has to be given these.
+        print(
+            "Signed in with MACROBOND_CLIENT_ID and MACROBOND_CLIENT_SECRET from the environment, not the keyring.",
+            file=sys.stderr,
+        )
 
 
 if __name__ == "__main__":

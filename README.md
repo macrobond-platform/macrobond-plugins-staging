@@ -50,8 +50,8 @@ Install guides:
 
 For example:
 
-- *"Write a Python script that downloads US and euro area CPI into pandas."*
-- *"Write Python that charts Swedish GDP growth since 2000."*
+- *"Write a Python script that downloads US and euro area CPI from Macrobond into pandas."*
+- *"Write Python that charts Swedish GDP growth since 2000 with Macrobond data."*
 - *"Write a script that keeps a list of Macrobond series up to date every night."*
 
 ## Macrobond AI Data Feed

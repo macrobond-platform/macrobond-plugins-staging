@@ -78,10 +78,13 @@ for directory in plugins/*/; do
 
   # GitHub keeps the tag of an immutable release for good, even once the release is
   # deleted. A version whose tag is taken that way gets no release in this repository;
-  # the other plugins still do.
+  # the other plugins still do. A repository has one Latest release, which no single
+  # plugin stands for, and the old /packages M365 README downloads from Latest, so a
+  # plugin release never takes it.
   if ! output=$(gh release create "$tag" "$@" \
     --repo "$REPOSITORY" \
     --target "$COMMIT" \
+    --latest=false \
     --title "${title} ${version}" \
     --notes-file "$notes" 2>&1); then
     if grep -q "used by an immutable release" <<< "$output"; then
