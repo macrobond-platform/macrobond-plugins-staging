@@ -16,6 +16,11 @@ and how to call the Macrobond API correctly through it. Write the code the user 
 where they give no instructions, follow ordinary Python best practice. When the user wants
 data or an answer rather than code, see [Looking up data](#looking-up-data).
 
+When you write code, find and check the series with the lookup script first (see
+[Looking up data](#looking-up-data)), and run the finished code once before handing it
+over, unless it uploads or deletes series. If the script reports missing credentials, give
+the user the `login` command it prints.
+
 This skill works through the Macrobond Web API only: every script uses `WebClient` with Web
 API credentials. Never write code for the Macrobond application's COM interface (`ComClient`,
 or `Macrobond.Connection` through `win32com`).
@@ -39,10 +44,15 @@ python -m pip install macrobond-data-api          # pandas is optional: add it f
 python -m pip install "macrobond-data-api[extra]" # pandas, matplotlib, statsmodels, scikit-learn
 ```
 
+If pip refuses with `externally-managed-environment`, create `.venv` in the user's project
+folder, install there, and give the user setup and run commands that use that environment's
+Python.
+
 ## Auth and clients
 
 - **`WebClient`** calls the Macrobond Web API with OAuth client credentials (a client id and
-  secret). It needs a Web API (data feed) licence. Use it as a context manager:
+  secret). It needs a Web API (data feed) licence. Import it with
+  `from macrobond_data_api.web import WebClient` and use it as a context manager:
   `with WebClient() as api:`; every method below is on `api`.
 - **Credentials** live in the OS keyring by default. Store them once with
   `python -c "from macrobond_data_api.util import save_credentials_to_keyring; save_credentials_to_keyring()"`,

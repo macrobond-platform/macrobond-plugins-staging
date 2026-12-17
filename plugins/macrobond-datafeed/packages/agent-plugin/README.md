@@ -32,16 +32,25 @@ The second asks for a Web API username and password: enter your API client id an
 It checks them and stores them in the system keyring, so you run it once. Looking up data
 and the code it writes both sign in with them.
 
+If pip refuses with `externally-managed-environment`, as Homebrew's Python and recent
+Debian and Ubuntu do, use a virtual environment:
+
+```console
+python3 -m venv .venv
+.venv/bin/python -m pip install macrobond-data-api pandas
+.venv/bin/python -c "from macrobond_data_api.util import *; save_credentials_to_keyring()"
+```
+
 Where there is no keyring, such as on headless Linux or in CI, set `MACROBOND_CLIENT_ID`
 and `MACROBOND_CLIENT_SECRET` in the environment the agent runs in. Looking up data reads
 them; ask for code that reads them too.
 
 ## Try it
 
-- *"Write a Python script that downloads US and euro area CPI into pandas."*
-- *"Write Python that charts Swedish GDP growth since 2000."*
+- *"Write a Python script that downloads US and euro area CPI from Macrobond into pandas."*
+- *"Write Python that charts Swedish GDP growth since 2000 with Macrobond data."*
 - *"Write a script that keeps a list of Macrobond series up to date every night."*
-- *"What was Swedish CPI last month?"*
+- *"What was Swedish CPI last month, according to Macrobond?"*
 
 ## Look up data
 
