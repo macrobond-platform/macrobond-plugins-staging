@@ -24,10 +24,14 @@ When the document tools are not in your tool list, Macrobond documents are not a
   - With `type`: that type's settings as JSON Schema. A small type comes in full; a large one, such as a chart, by name only, with its parts.
   - With `type` and `paths`: a part or a single setting in full, with its choices, its default, what it does and when it has an effect. A name alone doesn't say how to set a setting. A setting left out takes its default.
 - **`render_macrobond_document`** calculates a chain and returns its chart as an image, without saving it.
-- **`save_macrobond_document`** saves a chain as a document in the user's Macrobond documents in the Macrobond cloud, at the `folder` and `title` it is given (`<folder>/<title>.mbnd`); a folder that doesn't exist is made. **A document already at that path is overwritten**, with no warning. It returns the document's path and a `note`.
-- **`list_macrobond_documents`** lists the folders and documents in a folder, in pages.
-- **`search_macrobond_documents`** finds documents by words in their titles and descriptions, in pages.
-- **`read_macrobond_document`** reads a document, by the path that list or search gives, into the chain that save takes. `not_read` is what the file holds that the chain can't; saving the chain over the document drops it.
+- **`save_macrobond_document`** saves a chain as a document in the user's Macrobond documents in the Macrobond cloud, at the `folder` and `title` it is given (`<folder>/<title>.mbnd`); a folder that doesn't exist is made. **A document already at that path is overwritten**, with no warning. It returns the document's path, its `url` and a `note`.
+- **`list_macrobond_documents`** lists the folders and documents in a folder, in pages, each document with its `url`.
+- **`search_macrobond_documents`** finds documents by words in their titles and descriptions, in pages, each document with its `url`.
+- **`read_macrobond_document`** reads a document, by the path that list or search gives, into the chain that save takes, with its `url`. `not_read` is what the file holds that the chain can't; saving the chain over the document drops it.
+
+## Opening a document
+
+A document's `url` opens it in Macrobond Analysis, which calculates it; that needs Windows with Macrobond Analysis installed.
 
 ## Errors
 
