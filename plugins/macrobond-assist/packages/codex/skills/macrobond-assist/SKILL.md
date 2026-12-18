@@ -31,6 +31,8 @@ Searching and choosing series each have a file in this skill's folder. Read both
 
 A Macrobond document is a .mbnd file that opens in Macrobond Analysis. When the user wants to create, find, read or change a document, this is what they mean. The tools that handle them are `list_macrobond_documents`, `search_macrobond_documents`, `read_macrobond_document`, `get_macrobond_document_schema`, `render_macrobond_document` and `save_macrobond_document`. `documents.md` in this skill's folder has more.
 
+When you create a document, check it with `render_macrobond_document` as you build it. When it is done, save it with `save_macrobond_document`, show its final render as an image in your reply, and give its `url` as a link, introduced with a line such as "This is the link to your document in Macrobond Analysis:".
+
 ## Workflow
 
 Follow these steps in order for every data request.

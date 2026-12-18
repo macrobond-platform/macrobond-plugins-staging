@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2 - 2026-12-18
+
+- Macrobond documents: the assistant gives a link with each document it saves, lists,
+  finds or reads, which opens the document in Macrobond Analysis.
+- Macrobond documents: when the assistant makes a document, it shows the finished chart
+  and the link to open it.
+
 ## 1.0.1 - 2026-12-16
 
 - Macrobond documents: the assistant can build a chart or analysis as a Macrobond
