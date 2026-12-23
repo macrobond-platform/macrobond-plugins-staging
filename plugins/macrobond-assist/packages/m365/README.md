@@ -18,7 +18,7 @@ install them.
 ### 1. Download the app package
 
 Download the
-[Macrobond Assist 1.0.2 app package](https://github.com/macrobond-platform/macrobond-plugins-staging/releases/download/macrobond-assist-v1.0.2/Macrobond-Assist-M365-Copilot-Agent-V1.0.2.zip).
+[Macrobond Assist 1.0.3 app package](https://github.com/macrobond-platform/macrobond-plugins-staging/releases/download/macrobond-assist-v1.0.3/Macrobond-Assist-M365-Copilot-Agent-V1.0.3.zip).
 Do not unzip it; Microsoft expects the ZIP as downloaded.
 
 To install a specific version or roll back, choose a versioned package from the

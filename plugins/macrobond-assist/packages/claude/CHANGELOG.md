@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 - 2026-12-23
+
+- The assistant asks you to confirm new series in the chat, instead of in a picker.
+- The assistant now also asks before it uses new series in a Macrobond document.
+
 ## 1.0.2 - 2026-12-18
 
 - Macrobond documents: the assistant gives a link with each document it saves, lists,
